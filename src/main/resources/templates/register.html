@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2>Register</h2>
+    <form th:action="@{/register}" th:object="${user}" method="post">
+
+      <div>
+        <label>Full name
+          <input th:field="*{fullName}" type="text" required/>
+        </label>
+      </div>
+      <div>
+        <label>Username
+          <input th:field="*{username}" type="text" required/>
+        </label>
+      </div>
+      <div>
+        <label>Email
+          <input th:field="*{email}" type="email" required/>
+        </label>
+      </div>
+      <div>
+        <label>Password
+          <input th:field="*{passwordHash}" type="password" required/>
+        </label>
+      </div>
+      <div>
+        <label>Phone
+          <input th:field="*{phone}" type="text" />
+        </label>
+      </div>
+      <div th:if="${error}" class="alert alert-error">
+        <p th:text="${error}">Error message</p>
+      </div>
+      <div>
+        <button type="submit">Register</button>
+      </div>
+    </form>
+    <p style="margin-top: 1rem;">Already registered? <a th:href="@{/login}">Login</a></p>
+  </section>
+</div>
+
+</html>

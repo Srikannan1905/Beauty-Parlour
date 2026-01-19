@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2>Appointment Details</h2>
+
+    <div class="card" style="max-width: 600px;">
+      <h3 th:text="${appointment.service.name}">Service Name</h3>
+      
+      <div style="margin: 1.5rem 0;">
+        <p><strong>Description:</strong> <span th:text="${appointment.service.description}">Description</span></p>
+        <p><strong>Duration:</strong> <span th:text="${appointment.service.durationMinutes}">30</span> minutes</p>
+        <p><strong>Price:</strong> ₹<span th:text="${#numbers.formatDecimal(appointment.service.priceCents/100.0, 1, 2)}">499.00</span></p>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid #ddd; margin: 1.5rem 0;">
+
+      <div>
+        <p><strong>Stylist:</strong> <span th:text="${appointment.staff != null ? appointment.staff.user.fullName : 'Not assigned'}">Stylist Name</span></p>
+        <p><strong>Date &amp; Time:</strong> <span th:text="${#temporals.format(appointment.startTime, 'EEEE, MMMM d, yyyy')}">Date</span></p>
+        <p><strong>Start:</strong> <span th:text="${#temporals.format(appointment.startTime, 'HH:mm')}">10:00</span> - 
+           <strong>End:</strong> <span th:text="${#temporals.format(appointment.endTime, 'HH:mm')}">10:30</span></p>
+        <p><strong>Status:</strong> 
+          <span th:class="${appointment.status.name() == 'PENDING' ? 'status-pending' : 
+                           (appointment.status.name() == 'CONFIRMED' ? 'status-confirmed' : 
+                           (appointment.status.name() == 'CANCELLED' ? 'status-cancelled' : 'status-completed'))}"
+                th:text="${appointment.status}">PENDING</span>
+        </p>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <a th:href="@{/dashboard}" class="btn" style="background: #666;">Back to Dashboard</a>
+        <a th:if="${appointment.status.name() == 'PENDING' or appointment.status.name() == 'CONFIRMED'}" 
+           th:href="@{/appointments/cancel/{id}(id=${appointment.id})}" 
+           class="btn" 
+           style="background: #dc3545; margin-left: 1rem;"
+           onclick="return confirm('Are you sure you want to cancel this appointment?')">Cancel Appointment</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+</html>
+

@@ -1,0 +1,70 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <div class="page-header">
+      <h2>Stylist Performance Dashboard</h2>
+      <a th:href="@{/admin}" class="btn btn-secondary">← Back to Admin</a>
+    </div>
+    
+    <div th:if="${#lists.isEmpty(staffPerformance)}" class="empty-state">
+      <p>No stylists found. Add stylists to see their performance.</p>
+      <a th:href="@{/admin/staff}" class="btn">Add Stylists</a>
+    </div>
+    
+    <div th:if="${!#lists.isEmpty(staffPerformance)}" class="performance-grid">
+      <div th:each="perf : ${staffPerformance}" class="performance-card">
+        <div class="perf-header">
+          <div class="perf-avatar">
+            <span th:text="${#strings.substring(perf.staff.user.fullName, 0, 1)}">S</span>
+          </div>
+          <div class="perf-info">
+            <h4 th:text="${perf.staff.user.fullName}">Stylist Name</h4>
+            <p th:text="${perf.staff.specialties ?: 'General Services'}">Specialties</p>
+          </div>
+        </div>
+        
+        <div class="perf-stats">
+          <div class="perf-stat">
+            <div class="perf-stat-value" th:text="${perf.totalAppointments}">0</div>
+            <div class="perf-stat-label">Total</div>
+          </div>
+          <div class="perf-stat completed">
+            <div class="perf-stat-value" th:text="${perf.completedAppointments}">0</div>
+            <div class="perf-stat-label">Completed</div>
+          </div>
+          <div class="perf-stat pending">
+            <div class="perf-stat-value" th:text="${perf.pendingAppointments}">0</div>
+            <div class="perf-stat-label">Pending</div>
+          </div>
+          <div class="perf-stat confirmed">
+            <div class="perf-stat-value" th:text="${perf.confirmedAppointments}">0</div>
+            <div class="perf-stat-label">Confirmed</div>
+          </div>
+        </div>
+        
+        <div class="perf-metrics">
+          <div class="perf-metric">
+            <span class="metric-label">Revenue Generated:</span>
+            <span class="metric-value revenue">₹<span th:text="${#numbers.formatDecimal(perf.revenue, 1, 2)}">0.00</span></span>
+          </div>
+          <div class="perf-metric">
+            <span class="metric-label">Completion Rate:</span>
+            <span class="metric-value">
+              <span th:text="${perf.completionRate}">0</span>%
+            </span>
+          </div>
+        </div>
+        
+        <div class="completion-bar">
+          <div class="completion-fill" th:style="'width: ' + ${perf.completionRate} + '%'"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</html>
+

@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section class="error-page">
+    <div class="error-container">
+      <div class="error-icon" th:switch="${statusCode}">
+        <span th:case="401">🔒</span>
+        <span th:case="403">🚫</span>
+        <span th:case="404">🔍</span>
+        <span th:case="500">⚠️</span>
+        <span th:case="*">❌</span>
+      </div>
+      
+      <h1 class="error-code" th:text="${statusCode}">500</h1>
+      <h2 class="error-title" th:text="${errorTitle}">Error</h2>
+      <p class="error-message" th:text="${errorMessage}">Something went wrong.</p>
+      
+      <div class="error-actions">
+        <a th:href="@{/}" class="btn btn-primary">Go to Homepage</a>
+        
+        <th:block th:if="${statusCode == 401}">
+          <a th:href="@{/login}" class="btn btn-secondary">Login</a>
+          <a th:href="@{/register}" class="btn btn-outline">Register</a>
+        </th:block>
+        
+        <th:block th:if="${statusCode == 403}" sec:authorize="isAuthenticated()">
+          <a th:href="@{/dashboard}" class="btn btn-secondary">My Dashboard</a>
+        </th:block>
+        
+        <th:block th:if="${statusCode == 404}">
+          <a th:href="@{/services}" class="btn btn-secondary">Browse Services</a>
+        </th:block>
+      </div>
+      
+      <div class="error-help">
+        <p>Need help? <a th:href="@{/}">Contact us</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</html>
+
+

@@ -1,0 +1,27 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2>All Services</h2>
+    <div class="services">
+      <div class="card" th:each="s : ${services}">
+        <h4 th:text="${s.name}">Service</h4>
+        <p th:text="${s.description}">Description</p>
+        <small>Duration: <span th:text="${s.durationMinutes}">30</span> mins</small>
+        <br/>
+        <strong>Price: ₹<span th:text="${#numbers.formatDecimal(s.priceCents/100.0, 1, 2)}">499.00</span></strong>
+        <br/>
+        <a th:href="@{/services/{id}(id=${s.id})}">View</a>
+        <a th:href="@{/book?serviceId={id}(id=${s.id})}">Book</a>
+      </div>
+    </div>
+    
+    <div th:if="${services == null or #lists.isEmpty(services)}">
+      <p>No services available at the moment.</p>
+    </div>
+  </section>
+</div>
+
+</html>

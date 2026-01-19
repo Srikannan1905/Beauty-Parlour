@@ -1,0 +1,22 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2 th:text="${service.name}">Service Name</h2>
+    <p th:text="${service.description}">Full description here.</p>
+
+    <p>
+      Duration: <strong th:text="${service.durationMinutes}">60</strong> minutes<br/>
+      Price: <strong>₹<span th:text="${#numbers.formatDecimal(service.priceCents/100.0, 1, 2)}">999.00</span></strong>
+    </p>
+
+    <div style="margin-top: 1.5rem;">
+      <a th:href="@{/book?serviceId={id}(id=${service.id})}" class="btn">Book this service</a>
+      <a th:href="@{/services}" style="margin-left: 1rem;">Back to services</a>
+    </div>
+  </section>
+</div>
+
+</html>

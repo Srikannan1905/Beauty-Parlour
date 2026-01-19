@@ -1,0 +1,44 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(content)">
+<head>
+  <meta charset="utf-8"/>
+  <title th:text="${pageTitle} ?: 'Beauty Parlour'">Beauty Parlour</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}" />
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <h1><a th:href="@{/}">Beauty Parlour</a></h1>
+    <nav>
+      <a th:href="@{/services}">Services</a>
+      <a th:href="@{/dashboard}" sec:authorize="isAuthenticated()">My Appointments</a>
+      <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">Admin Panel</a>
+      <a th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
+      <a th:href="@{/register}" sec:authorize="!isAuthenticated()">Register</a>
+      
+      <span class="user-greeting" sec:authorize="isAuthenticated()">
+        <span class="greeting-text">Hi, <span sec:authentication="name">User</span>!</span>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <th:block th:replace="${content}" />
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Beauty Parlour. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <div class="page-header">
+      <h2>Manage Customers</h2>
+      <a th:href="@{/admin}" class="btn btn-secondary">← Back to Admin</a>
+    </div>
+    
+    <div th:if="${success}" class="alert alert-success">
+      <p th:text="${success}">Success message</p>
+    </div>
+    
+    <div th:if="${error}" class="alert alert-error">
+      <p th:text="${error}">Error message</p>
+    </div>
+    
+    <div class="admin-section">
+      <h3>Registered Customers (<span th:text="${#lists.size(customers)}">0</span>)</h3>
+      
+      <div th:if="${#lists.isEmpty(customers)}" class="empty-state">
+        <p>No customers registered yet.</p>
+      </div>
+      
+      <table th:if="${!#lists.isEmpty(customers)}" class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Loyalty Points</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="customer : ${customers}">
+            <td th:text="${customer.fullName}">Name</td>
+            <td th:text="${customer.username}">Username</td>
+            <td th:text="${customer.email}">Email</td>
+            <td th:text="${customer.phone ?: 'N/A'}">Phone</td>
+            <td>
+              <span class="loyalty-badge" th:text="${customer.loyaltyPoints}">0</span>
+            </td>
+            <td th:text="${#temporals.format(customer.createdAt, 'yyyy-MM-dd')}">Date</td>
+            <td>
+              <a th:href="@{/admin/customers/delete/{id}(id=${customer.id})}" 
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Are you sure you want to delete this customer?')">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+</html>
+
+

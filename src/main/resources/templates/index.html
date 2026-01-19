@@ -1,0 +1,138 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to Beauty Parlour</h1>
+      <p class="hero-tagline">Relax. Refresh. Rejuvenate.</p>
+      <p class="hero-description">Experience the ultimate in beauty and wellness. Our expert stylists are here to make you look and feel your best.</p>
+      <div class="hero-buttons">
+        <a th:href="@{/services}" class="btn btn-hero-primary">Explore Services</a>
+        <a th:href="@{/services}" class="btn btn-hero-secondary">Book Now</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop" alt="Beauty Salon" />
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="feature-card">
+      <div class="feature-icon">💇‍♀️</div>
+      <h3>Expert Stylists</h3>
+      <p>Our team of certified professionals brings years of experience to every service.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✨</div>
+      <h3>Premium Products</h3>
+      <p>We use only the finest, salon-quality products for exceptional results.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <h3>Relaxing Ambiance</h3>
+      <p>Unwind in our serene environment designed for your comfort and relaxation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h3>Easy Booking</h3>
+      <p>Book your appointment online anytime, anywhere with just a few clicks.</p>
+    </div>
+  </section>
+
+  <!-- Popular Services Section -->
+  <section class="popular-services-section">
+    <h2 class="section-title">Popular Services</h2>
+    <div class="services-preview">
+      <div class="service-preview-card">
+        <div class="service-preview-image" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&h=200&fit=crop')"></div>
+        <h4>Hair Styling</h4>
+        <p>From classic cuts to trendy styles</p>
+        <a th:href="@{/services}" class="btn-link">View All →</a>
+      </div>
+      <div class="service-preview-card">
+        <div class="service-preview-image" style="background-image: url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=300&h=200&fit=crop')"></div>
+        <h4>Facial Treatments</h4>
+        <p>Rejuvenate your skin with our facials</p>
+        <a th:href="@{/services}" class="btn-link">View All →</a>
+      </div>
+      <div class="service-preview-card">
+        <div class="service-preview-image" style="background-image: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?w=300&h=200&fit=crop')"></div>
+        <h4>Nail Art</h4>
+        <p>Express yourself with stunning nails</p>
+        <a th:href="@{/services}" class="btn-link">View All →</a>
+      </div>
+      <div class="service-preview-card">
+        <div class="service-preview-image" style="background-image: url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=300&h=200&fit=crop')"></div>
+        <h4>Bridal Packages</h4>
+        <p>Look stunning on your special day</p>
+        <a th:href="@{/services}" class="btn-link">View All →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links Section -->
+  <section class="quick-links-section">
+    <div class="quick-link-card" sec:authorize="!isAuthenticated()">
+      <span class="quick-link-icon">🔐</span>
+      <h4>New Here?</h4>
+      <p>Create an account to book appointments and track your visits.</p>
+      <a th:href="@{/register}" class="btn btn-quick">Register Now</a>
+    </div>
+    <div class="quick-link-card">
+      <span class="quick-link-icon">📋</span>
+      <h4>Our Services</h4>
+      <p>Browse our complete range of beauty and wellness services.</p>
+      <a th:href="@{/services}" class="btn btn-quick">View Services</a>
+    </div>
+    <div class="quick-link-card" sec:authorize="isAuthenticated()">
+      <span class="quick-link-icon">📅</span>
+      <h4>My Appointments</h4>
+      <p>View and manage your upcoming appointments.</p>
+      <a th:href="@{/dashboard}" class="btn btn-quick">My Dashboard</a>
+    </div>
+    <div class="quick-link-card" sec:authorize="!isAuthenticated()">
+      <span class="quick-link-icon">👤</span>
+      <h4>Already a Member?</h4>
+      <p>Login to access your account and book services.</p>
+      <a th:href="@{/login}" class="btn btn-quick">Login</a>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Amazing experience! The staff is so friendly and professional. My hair has never looked better!"</p>
+        <div class="testimonial-author">— Priya S.</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"Best bridal makeup I've ever had. They made my special day even more special!"</p>
+        <div class="testimonial-author">— Anjali M.</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testimonial-text">"The spa treatments are incredibly relaxing. I always leave feeling refreshed and rejuvenated."</p>
+        <div class="testimonial-author">— Rahul K.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to Transform Your Look?</h2>
+      <p>Book your appointment today and let our experts take care of you.</p>
+      <a th:href="@{/services}" class="btn btn-cta">Book an Appointment</a>
+    </div>
+  </section>
+</div>
+
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <div class="page-header">
+      <h2>Manage Staff</h2>
+      <a th:href="@{/admin}" class="btn btn-secondary">← Back to Admin</a>
+    </div>
+    
+    <div th:if="${success}" class="alert alert-success">
+      <p th:text="${success}">Success message</p>
+    </div>
+    
+    <div th:if="${error}" class="alert alert-error">
+      <p th:text="${error}">Error message</p>
+    </div>
+    
+    <div class="admin-section">
+      <h3>Add New Stylist</h3>
+      <form th:action="@{/admin/staff/add}" method="post" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="fullName" required placeholder="e.g., Jane Smith"/>
+          </div>
+          <div class="form-group">
+            <label>Username *</label>
+            <input type="text" name="username" required placeholder="e.g., janesmith"/>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="email" required placeholder="e.g., jane@parlour.com"/>
+          </div>
+          <div class="form-group">
+            <label>Password *</label>
+            <input type="password" name="password" required placeholder="Enter password"/>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="e.g., +91 9876543210"/>
+          </div>
+          <div class="form-group">
+            <label>Specialties</label>
+            <input type="text" name="specialties" placeholder="e.g., Haircuts, Coloring, Styling"/>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn">Add Stylist</button>
+      </form>
+    </div>
+    
+    <div class="admin-section">
+      <h3>Current Stylists</h3>
+      
+      <div th:if="${#lists.isEmpty(stylists)}" class="empty-state">
+        <p>No stylists found. Add your first stylist above.</p>
+      </div>
+      
+      <table th:if="${!#lists.isEmpty(stylists)}" class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="stylist : ${stylists}">
+            <td th:text="${stylist.fullName}">Name</td>
+            <td th:text="${stylist.username}">Username</td>
+            <td th:text="${stylist.email}">Email</td>
+            <td th:text="${stylist.phone ?: 'N/A'}">Phone</td>
+            <td th:text="${#temporals.format(stylist.createdAt, 'yyyy-MM-dd')}">Date</td>
+            <td>
+              <a th:href="@{/admin/staff/delete/{id}(id=${stylist.id})}" 
+                 class="btn btn-danger btn-sm"
+                 onclick="return confirm('Are you sure you want to delete this stylist?')">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+</html>
+
+

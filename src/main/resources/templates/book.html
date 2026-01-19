@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2>Book Service</h2>
+
+    <div class="card" style="max-width: 500px; margin-bottom: 2rem;">
+      <h4 th:text="${service.name}">Service Name</h4>
+      <p th:text="${service.description}">Description</p>
+      <p>Duration: <span th:text="${service.durationMinutes}">30</span> mins</p>
+      <p><strong>Price: ₹<span th:text="${#numbers.formatDecimal(service.priceCents/100.0, 1, 2)}">499.00</span></strong></p>
+    </div>
+
+    <form th:action="@{/appointments}" method="post">
+      <input type="hidden" name="serviceId" th:value="${service.id}" />
+
+      <div>
+        <label>Choose staff (optional)
+          <select name="staffId">
+            <option value="" selected>Any available</option>
+            <option th:each="s : ${staff}" th:value="${s.id}" th:text="${s.user.fullName}">Stylist</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <label>Pick start (local date/time)
+          <input type="datetime-local" name="startTime" required />
+        </label>
+      </div>
+
+      <div th:if="${error}" class="alert alert-error">
+        <p th:text="${error}">Error message</p>
+      </div>
+
+      <div>
+        <button type="submit">Confirm Booking</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+</html>

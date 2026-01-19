@@ -1,0 +1,93 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <div class="page-header">
+      <h2>Sales Dashboard</h2>
+      <a th:href="@{/admin}" class="btn btn-secondary">← Back to Admin</a>
+    </div>
+    
+    <div class="admin-stats">
+      <div class="stat-card revenue large">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value">₹<span th:text="${#numbers.formatDecimal(totalRevenue, 1, 2)}">0.00</span></div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" th:text="${totalAppointments}">0</div>
+        <div class="stat-label">Total Appointments</div>
+      </div>
+      
+      <div class="stat-card completed">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" th:text="${completedAppointments}">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    
+    <div class="dashboard-grid">
+      <div class="admin-section">
+        <h3>📊 Appointments by Status</h3>
+        <div class="status-bars">
+          <div class="status-bar-item" th:each="entry : ${appointmentsByStatus}">
+            <div class="status-label" th:text="${entry.key}">Status</div>
+            <div class="status-bar">
+              <div class="status-fill" 
+                   th:classappend="${entry.key}"
+                   th:style="'width: ' + (${totalAppointments} > 0 ? (${entry.value} * 100 / ${totalAppointments}) : 0) + '%'">
+              </div>
+            </div>
+            <div class="status-count" th:text="${entry.value}">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="admin-section">
+        <h3>💵 Revenue by Service</h3>
+        <table class="admin-table compact" th:if="${!revenueByService.isEmpty()}">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="entry : ${revenueByService}">
+              <td th:text="${entry.key}">Service</td>
+              <td>₹<span th:text="${#numbers.formatDecimal(entry.value, 1, 2)}">0.00</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p th:if="${revenueByService.isEmpty()}" class="empty-state">No completed appointments yet.</p>
+      </div>
+      
+      <div class="admin-section">
+        <h3>🔥 Service Popularity</h3>
+        <table class="admin-table compact" th:if="${!servicePopularity.isEmpty()}">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Bookings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="entry : ${servicePopularity}">
+              <td th:text="${entry.key}">Service</td>
+              <td>
+                <span class="popularity-badge" th:text="${entry.value}">0</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p th:if="${servicePopularity.isEmpty()}" class="empty-state">No appointments yet.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</html>
+

@@ -1,0 +1,82 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2>Admin Dashboard</h2>
+    
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value" th:text="${totalCustomers}">0</div>
+        <div class="stat-label">Total Customers</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">✂️</div>
+        <div class="stat-value" th:text="${totalStylists}">0</div>
+        <div class="stat-label">Total Stylists</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" th:text="${totalAppointments}">0</div>
+        <div class="stat-label">Total Appointments</div>
+      </div>
+      
+      <div class="stat-card revenue">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value">₹<span th:text="${#numbers.formatDecimal(totalRevenue, 1, 2)}">0.00</span></div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+    </div>
+    
+    <div class="admin-stats secondary">
+      <div class="stat-card small pending">
+        <div class="stat-value" th:text="${pendingAppointments}">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      
+      <div class="stat-card small confirmed">
+        <div class="stat-value" th:text="${confirmedAppointments}">0</div>
+        <div class="stat-label">Confirmed</div>
+      </div>
+      
+      <div class="stat-card small completed">
+        <div class="stat-value" th:text="${completedAppointments}">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+    
+    <h3>Quick Actions</h3>
+    <div class="admin-actions">
+      <a th:href="@{/admin/staff}" class="action-card">
+        <div class="action-icon">👩‍🎨</div>
+        <div class="action-title">Manage Staff</div>
+        <div class="action-desc">Add, edit, or remove stylists</div>
+      </a>
+      
+      <a th:href="@{/admin/customers}" class="action-card">
+        <div class="action-icon">👤</div>
+        <div class="action-title">Manage Customers</div>
+        <div class="action-desc">View and manage customer accounts</div>
+      </a>
+      
+      <a th:href="@{/admin/sales}" class="action-card">
+        <div class="action-icon">📊</div>
+        <div class="action-title">Sales Dashboard</div>
+        <div class="action-desc">View revenue and sales statistics</div>
+      </a>
+      
+      <a th:href="@{/admin/performance}" class="action-card">
+        <div class="action-icon">⭐</div>
+        <div class="action-title">Staff Performance</div>
+        <div class="action-desc">Track stylist performance metrics</div>
+      </a>
+    </div>
+  </section>
+</div>
+
+</html>
+

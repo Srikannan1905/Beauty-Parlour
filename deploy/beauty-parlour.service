@@ -1,0 +1,44 @@
+[Unit]
+Description=Beauty Parlour Spring Boot Application
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=beauty
+Group=beauty
+WorkingDirectory=/opt/beauty-parlour
+
+# Environment variables
+Environment="SPRING_PROFILES_ACTIVE=prod"
+Environment="DATABASE_URL=jdbc:postgresql://localhost:5432/beauty_parlour"
+Environment="DATABASE_USERNAME=beauty"
+Environment="DATABASE_PASSWORD=your_secure_password"
+Environment="JWT_SECRET=your-super-secret-jwt-key-256-bits"
+Environment="LOG_PATH=/var/log/beauty-parlour"
+
+# Java options for production
+Environment="JAVA_OPTS=-Xms512m -Xmx1024m -XX:+UseG1GC -XX:+UseStringDeduplication"
+
+# Start command
+ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/beauty-parlour/beauty-parlour.jar
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/var/log/beauty-parlour/stdout.log
+StandardError=append:/var/log/beauty-parlour/stderr.log
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/beauty-parlour
+
+[Install]
+WantedBy=multi-user.target
+
+

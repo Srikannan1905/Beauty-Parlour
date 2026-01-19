@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<div th:fragment="content">
+  <section>
+    <h2 th:if="${isStaff}">My Scheduled Appointments</h2>
+    <h2 th:unless="${isStaff}">My Appointments</h2>
+
+    <div th:if="${appointments == null or #lists.isEmpty(appointments)}">
+      <p th:if="${isStaff}">No appointments scheduled for you yet.</p>
+      <p th:unless="${isStaff}">No upcoming appointments.</p>
+      <p th:unless="${isStaff}"><a th:href="@{/services}">Book a service now</a></p>
+    </div>
+
+    <table th:if="${appointments != null and !#lists.isEmpty(appointments)}">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th th:if="${isStaff}">Customer</th>
+          <th th:unless="${isStaff}">Staff</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${appointments}">
+          <td th:text="${a.service.name}">Service</td>
+          <td th:if="${isStaff}" th:text="${a.customer.fullName}">Customer</td>
+          <td th:unless="${isStaff}" th:text="${a.staff != null ? a.staff.user.fullName : 'Any'}">Staff</td>
+          <td th:text="${#temporals.format(a.startTime, 'yyyy-MM-dd HH:mm')}">Start</td>
+          <td th:text="${#temporals.format(a.endTime, 'yyyy-MM-dd HH:mm')}">End</td>
+          <td>
+            <span th:class="${a.status.name() == 'PENDING' ? 'status-pending' : 
+                             (a.status.name() == 'CONFIRMED' ? 'status-confirmed' : 
+                             (a.status.name() == 'CANCELLED' ? 'status-cancelled' : 'status-completed'))}"
+                  th:text="${a.status}">Status</span>
+          </td>
+          <td>
+            <a th:href="@{/appointments/{id}(id=${a.id})}">View</a>
+            <span th:if="${isStaff and (a.status.name() == 'PENDING')}"> | <a th:href="@{/appointments/confirm/{id}(id=${a.id})}">Confirm</a></span>
+            <span th:if="${isStaff and (a.status.name() == 'CONFIRMED')}"> | <a th:href="@{/appointments/complete/{id}(id=${a.id})}">Complete</a></span>
+            <span th:unless="${isStaff}" th:if="${a.status.name() == 'PENDING' or a.status.name() == 'CONFIRMED'}"> | <a th:href="@{/appointments/cancel/{id}(id=${a.id})}">Cancel</a></span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+</html>
